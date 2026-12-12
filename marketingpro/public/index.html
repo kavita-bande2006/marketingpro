@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketingPro | Personal, Home, Car & Business Loans</title>
-  <meta name="description" content="MarketingPro helps you compare and apply for personal, home, car, business and education loans, credit cards and insurance with fast approval." />
+  <title>FundSaver | Personal, Home, Car & Business Loans</title>
+  <meta name="description" content="FundSaver helps you compare and apply for personal, home, car, business and education loans, credit cards and insurance with fast approval." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    /* set the saved theme before the page paints, so there is no flash */
+    (function () {
+      try {
+        var t = localStorage.getItem("fs_theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,7 +24,7 @@
   <!-- ===== NAVBAR ===== -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="logo">Marketing<span>Pro</span></a>
+      <a href="#home" class="logo">Fund<span>Saver</span></a>
       <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
@@ -24,9 +34,14 @@
         <a href="#faq">FAQ</a>
         <a href="#enquiry" class="btn btn-primary btn-sm">Enquire Now</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Switch theme">
+          <span class="icon-sun">☀️</span><span class="icon-moon">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -35,27 +50,52 @@
     <div class="container hero-inner">
       <div class="hero-text">
         <span class="badge">⚡ Approvals in as little as 24 hours</span>
-        <h1>From "I need it" to <span class="highlight">"it's approved."</span></h1>
-        <p>Compare offers from leading banks and NBFCs for personal, home, car, business and education loans. Quick approval, low interest rates and minimal paperwork.</p>
+        <h1>Your goals, <span class="highlight">funded faster.</span></h1>
+        <p>Compare offers from leading banks and NBFCs for personal, home, car, business and education loans. Low interest rates, minimal paperwork and a real person to guide you.</p>
         <div class="hero-buttons">
-          <a href="#enquiry" class="btn btn-primary">Apply Now</a>
-          <a href="#emi" class="btn btn-outline">Calculate EMI</a>
+          <a href="#enquiry" class="btn btn-primary">Apply Now →</a>
+          <a href="#emi" class="btn btn-ghost">Calculate EMI</a>
         </div>
-        <div class="hero-stats">
-          <div><strong data-count="25000">0</strong><span>Happy Customers</span></div>
-          <div><strong data-count="40">0</strong><span>Partner Banks</span></div>
-          <div><strong data-count="500">0</strong><span>Crore Disbursed</span></div>
+        <ul class="hero-checks">
+          <li>No hidden charges</li>
+          <li>Doorstep document pickup</li>
+          <li>Free expert guidance</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="vis-card vis-main">
+          <div class="vis-top"><span>Sample loan offer</span><span class="live">● LIVE</span></div>
+          <div class="vis-amount">₹5,00,000</div>
+          <div class="vis-bar"><i></i></div>
+          <div class="vis-row"><span>Interest from</span><b>10.5% p.a.</b></div>
+          <div class="vis-row"><span>Tenure</span><b>36 months</b></div>
+          <div class="vis-row"><span>Monthly EMI</span><b>₹16,251</b></div>
+        </div>
+        <div class="vis-card vis-float f1">
+          <span class="tick">✓</span>
+          <div><b>Loan approved</b><small>Funds on the way</small></div>
+        </div>
+        <div class="vis-card vis-float f2">
+          <span class="coin">₹</span>
+          <div><b>Low EMI</b><small>Flexible tenure</small></div>
+        </div>
+        <div class="vis-card vis-float f3">
+          <span class="shield">🛡️</span>
+          <div><b>100% secure</b><small>Your data is safe</small></div>
         </div>
       </div>
-      <div class="hero-card">
-        <h3>Quick Eligibility Check</h3>
-        <p>Share a few details and our advisor will call you back within 24 hours.</p>
-        <a href="#enquiry" class="btn btn-primary btn-block">Check Eligibility</a>
-        <ul class="hero-points">
-          <li>✔ No hidden charges</li>
-          <li>✔ Doorstep document pickup</li>
-          <li>✔ Free expert guidance</li>
-        </ul>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAND ===== -->
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><strong data-count="25000" data-suffix="+">0</strong><span>Happy Customers</span></div>
+        <div class="stat"><strong data-count="40" data-suffix="+">0</strong><span>Partner Banks</span></div>
+        <div class="stat"><strong data-count="500" data-suffix="+">0</strong><span>Crore Disbursed</span></div>
+        <div class="stat"><strong data-count="24" data-suffix=" hrs">0</strong><span>Quick Approval</span></div>
       </div>
     </div>
   </section>
@@ -64,87 +104,97 @@
   <section class="section" id="services">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow">What we offer</span>
         <h2>Our Services</h2>
         <p>Everything you need for your financial goals, under one roof.</p>
       </div>
       <div class="services-grid">
-        <div class="service-card"><div class="icon">👤</div><h3>Personal Loan</h3><p>Instant funds for weddings, travel, medical needs or emergencies.</p></div>
-        <div class="service-card"><div class="icon">🏠</div><h3>Home Loan</h3><p>Buy, build or renovate your dream home with long tenures.</p></div>
-        <div class="service-card"><div class="icon">🚗</div><h3>Car Loan</h3><p>Drive home a new or used car with easy monthly EMIs.</p></div>
-        <div class="service-card"><div class="icon">💼</div><h3>Business Loan</h3><p>Working capital and expansion funds for growing businesses.</p></div>
-        <div class="service-card"><div class="icon">🎓</div><h3>Education Loan</h3><p>Study in India or abroad without financial worries.</p></div>
-        <div class="service-card"><div class="icon">🏢</div><h3>Loan Against Property</h3><p>Unlock the value of your property at lower interest rates.</p></div>
-        <div class="service-card"><div class="icon">💳</div><h3>Credit Cards</h3><p>Pick cards with the best rewards, cashback and benefits.</p></div>
-        <div class="service-card"><div class="icon">🛡️</div><h3>Insurance</h3><p>Health, life and motor insurance to protect what matters.</p></div>
+        <div class="service-card"><div class="icon">👤</div><h3>Personal Loan</h3><p>Instant funds for weddings, travel, medical needs or emergencies.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">🏠</div><h3>Home Loan</h3><p>Buy, build or renovate your dream home with long tenures.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">🚗</div><h3>Car Loan</h3><p>Drive home a new or used car with easy monthly EMIs.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">💼</div><h3>Business Loan</h3><p>Working capital and expansion funds for growing businesses.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">🎓</div><h3>Education Loan</h3><p>Study in India or abroad without financial worries.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">🏢</div><h3>Loan Against Property</h3><p>Unlock the value of your property at lower interest rates.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">💳</div><h3>Credit Cards</h3><p>Pick cards with the best rewards, cashback and benefits.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
+        <div class="service-card"><div class="icon">🛡️</div><h3>Insurance</h3><p>Health, life and motor insurance to protect what matters.</p><a href="#enquiry" class="card-link">Apply now →</a></div>
       </div>
     </div>
   </section>
 
   <!-- ===== EMI CALCULATOR ===== -->
-  <section class="section section-alt" id="emi">
+  <section class="section emi-section" id="emi">
     <div class="container emi-wrap">
       <div class="emi-inputs">
+        <span class="eyebrow eyebrow-light">Plan ahead</span>
         <h2>EMI Calculator</h2>
-        <p>Plan your loan before you apply.</p>
-        <label>Loan Amount: <strong>₹<span id="amountVal">500000</span></strong>
+        <p>Move the sliders and see your monthly payment instantly.</p>
+        <label>Loan Amount <strong>₹<span id="amountVal">500000</span></strong>
           <input type="range" id="amount" min="50000" max="5000000" step="10000" value="500000" />
         </label>
-        <label>Interest Rate: <strong><span id="rateVal">10.5</span>%</strong>
+        <label>Interest Rate <strong><span id="rateVal">10.5</span>%</strong>
           <input type="range" id="rate" min="6" max="24" step="0.1" value="10.5" />
         </label>
-        <label>Tenure: <strong><span id="tenureVal">36</span> months</strong>
+        <label>Tenure <strong><span id="tenureVal">36</span> months</strong>
           <input type="range" id="tenure" min="6" max="240" step="6" value="36" />
         </label>
       </div>
       <div class="emi-result">
-        <p>Monthly EMI</p>
-        <h3 id="emiOut">₹0</h3>
+        <div class="donut" id="donut">
+          <div class="donut-in"><small>Monthly EMI</small><strong id="emiOut">₹0</strong></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot d1"></i>Principal</span>
+          <span><i class="dot d2"></i>Interest</span>
+        </div>
         <div class="emi-row"><span>Total Interest</span><strong id="interestOut">₹0</strong></div>
         <div class="emi-row"><span>Total Payable</span><strong id="totalOut">₹0</strong></div>
-        <a href="#enquiry" class="btn btn-white btn-block">Apply for this Loan</a>
+        <a href="#enquiry" class="btn btn-primary btn-block">Apply for this Loan →</a>
       </div>
     </div>
   </section>
 
   <!-- ===== PARTNERS ===== -->
-<section class="section partners" id="partners">
-  <div class="container">
-    <div class="section-head">
-      <h2>Our Partners</h2>
-      <p>We work with leading banks and NBFCs to get you the best offer.</p>
+  <section class="section partners" id="partners">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Trusted lenders</span>
+        <h2>Our Partners</h2>
+        <p>We work with leading banks and NBFCs to get you the best offer.</p>
+      </div>
+      <div class="partners-grid">
+        <span class="partner">HDFC Bank</span>
+        <span class="partner">ICICI Bank</span>
+        <span class="partner">State Bank of India</span>
+        <span class="partner">Axis Bank</span>
+        <span class="partner">Kotak Mahindra Bank</span>
+        <span class="partner">IDFC First Bank</span>
+        <span class="partner">Bajaj Finance</span>
+        <span class="partner">Tata Capital</span>
+        <span class="partner">Yes Bank</span>
+        <span class="partner">IndusInd Bank</span>
+      </div>
     </div>
-  </div>
-  
-  <div class="container">
-  <div class="partners-grid">
-    <span class="partner">HDFC Bank</span>
-    <span class="partner">ICICI Bank</span>
-    <span class="partner">State Bank of India</span>
-    <span class="partner">Axis Bank</span>
-    <span class="partner">Kotak Mahindra Bank</span>
-    <span class="partner">IDFC First Bank</span>
-    <span class="partner">Bajaj Finance</span>
-    <span class="partner">Tata Capital</span>
-    <span class="partner">Yes Bank</span>
-    <span class="partner">IndusInd Bank</span>
-  </div>
-</div>
-</section>
+  </section>
 
   <!-- ===== WHY US ===== -->
   <section class="section" id="why">
     <div class="container">
       <div class="section-head">
-        <h2>Why Choose MarketingPro?</h2>
+        <span class="eyebrow">Why us</span>
+        <h2>Why Choose FundSaver?</h2>
         <p>We make borrowing transparent and stress-free.</p>
       </div>
       <div class="why-grid">
-        <div class="why-item"><h3>⚡ Fast Approval</h3><p>Most applications are processed within 24–48 hours.</p></div>
-        <div class="why-item"><h3>📉 Low Interest Rates</h3><p>We compare multiple lenders to get you the best rate.</p></div>
-        <div class="why-item"><h3>📄 Minimal Paperwork</h3><p>Simple documentation with doorstep pickup.</p></div>
-        <div class="why-item"><h3>🤝 Expert Advisors</h3><p>Dedicated support from application to disbursal.</p></div>
+        <div class="why-item"><div class="w-icon">⚡</div><h3>Fast Approval</h3><p>Most applications are processed within 24–48 hours.</p></div>
+        <div class="why-item"><div class="w-icon">📉</div><h3>Low Interest Rates</h3><p>We compare multiple lenders to get you the best rate.</p></div>
+        <div class="why-item"><div class="w-icon">📄</div><h3>Minimal Paperwork</h3><p>Simple documentation with doorstep pickup.</p></div>
+        <div class="why-item"><div class="w-icon">🤝</div><h3>Expert Advisors</h3><p>Dedicated support from application to disbursal.</p></div>
       </div>
 
+      <div class="section-head steps-head">
+        <h2>How It Works</h2>
+        <p>Four simple steps from enquiry to funds in your account.</p>
+      </div>
       <div class="steps">
         <div class="step"><span>1</span><h4>Fill Enquiry</h4><p>Share your basic details.</p></div>
         <div class="step"><span>2</span><h4>Get a Call</h4><p>Our advisor checks your eligibility.</p></div>
@@ -154,20 +204,35 @@
     </div>
   </section>
 
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Ready to fund your next goal?</h2>
+          <p>Tell us a little about yourself and get the best loan offers in a call back.</p>
+        </div>
+        <a href="#enquiry" class="btn btn-primary">Get Started →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== ENQUIRY FORM ===== -->
-  <section class="section section-alt" id="enquiry">
+  <section class="section enquiry-section" id="enquiry">
     <div class="container enquiry-wrap">
       <div class="enquiry-info">
+        <span class="eyebrow eyebrow-light">Get in touch</span>
         <h2>Enquire Now</h2>
         <p>Fill in your details and our team will get in touch with the best offers for you.</p>
         <ul>
-          <li>📞 +91 70673800927</li>
-          <li>✉️ support@marketingpro.in</li>
+          <li>📞 +91 00000 00000</li>
+          <li>✉️ support@fundsaver.in</li>
           <li>🕘 Mon – Sat, 9:30 AM – 6:30 PM</li>
         </ul>
       </div>
 
       <form class="enquiry-form" id="enquiryForm" novalidate>
+        <h3>Your details</h3>
         <div class="form-group">
           <label for="name">Full Name *</label>
           <input type="text" id="name" name="name" placeholder="Enter your full name" required />
@@ -196,15 +261,10 @@
             <input type="text" id="company" name="company" placeholder="Where do you work?" required />
             <small class="error"></small>
           </div>
-          <div class="form-group">
-            <label for="dob">Date Of Birth *</label>
-            <input type="date" id="dob" name="dob" placeholder="e.g. 12/10/1998" min="0" required />
-            <small class="error"></small>
-          </div>
         </div>
         <div class="form-group checkbox">
           <input type="checkbox" id="consent" required />
-          <label for="consent">I agree to be contacted by MarketingPro about my enquiry.</label>
+          <label for="consent">I agree to be contacted by FundSaver about my enquiry.</label>
         </div>
         <small class="error" id="consentError"></small>
         <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Submit Enquiry</button>
@@ -214,9 +274,10 @@
   </section>
 
   <!-- ===== FAQ ===== -->
-  <section class="section" id="faq">
+  <section class="section section-alt" id="faq">
     <div class="container faq-wrap">
       <div class="section-head">
+        <span class="eyebrow">Got questions?</span>
         <h2>Frequently Asked Questions</h2>
       </div>
       <div class="faq-item">
@@ -242,19 +303,13 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="#home" class="logo logo-light">Marketing<span>Pro</span></a>
+        <a href="#home" class="logo logo-light">Fund<span>Saver</span></a>
         <p>Your trusted partner for loans, credit cards and insurance.</p>
         <div class="social">
-  <a href="https://www.linkedin.com/company/marketingpro" target="_blank" rel="noopener" aria-label="LinkedIn">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
-  </a>
-  <a href="https://twitter.com/marketingpro" target="_blank" rel="noopener" aria-label="Twitter / X">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-  </a>
-  <a href="https://www.instagram.com/marketingpro" target="_blank" rel="noopener" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
-  </a>
-</div>
+          <a href="https://www.linkedin.com/company/fundsaver" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+          <a href="https://twitter.com/fundsaver" target="_blank" rel="noopener" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+          <a href="https://www.instagram.com/fundsaver" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+        </div>
       </div>
       <div>
         <h4>Services</h4>
@@ -271,11 +326,11 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <p>support@marketingpro.in</p>
-        <p>+91 70673800927</p>
+        <p>support@fundsaver.in</p>
+        <p>+91 00000 00000</p>
       </div>
     </div>
-    <p class="copyright">© <span id="year"></span> MarketingPro. All rights reserved.</p>
+    <p class="copyright">© <span id="year"></span> FundSaver. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

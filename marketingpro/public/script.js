@@ -18,29 +18,37 @@ window.addEventListener("scroll", () => {
   navbar.classList.toggle("scrolled", window.scrollY > 20);
 });
 
+// ===== Light / dark theme toggle =====
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("fs_theme", next); } catch (e) {}
+});
+
 // ===== Animated counters =====
-const counters = document.querySelectorAll("[data-count]");
 const counterObserver = new IntersectionObserver((entries, obs) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
     const el = entry.target;
     const target = +el.dataset.count;
+    const suffix = el.dataset.suffix || "";
     let current = 0;
-    const step = Math.ceil(target / 60);
+    const step = Math.max(1, Math.ceil(target / 60));
     const timer = setInterval(() => {
       current = Math.min(current + step, target);
-      el.textContent = current.toLocaleString("en-IN");
+      el.textContent = current.toLocaleString("en-IN") + suffix;
       if (current >= target) clearInterval(timer);
     }, 25);
     obs.unobserve(el);
   });
 });
-counters.forEach((c) => counterObserver.observe(c));
+document.querySelectorAll("[data-count]").forEach((c) => counterObserver.observe(c));
 
-// ===== EMI Calculator =====
+// ===== EMI Calculator (with donut chart) =====
 const amount = document.getElementById("amount");
 const rate = document.getElementById("rate");
 const tenure = document.getElementById("tenure");
+const donut = document.getElementById("donut");
 const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 function calculateEMI() {
@@ -56,6 +64,7 @@ function calculateEMI() {
   document.getElementById("emiOut").textContent = inr(emi);
   document.getElementById("interestOut").textContent = inr(total - P);
   document.getElementById("totalOut").textContent = inr(total);
+  donut.style.setProperty("--pct", ((P / total) * 100).toFixed(1) + "%");
 }
 [amount, rate, tenure].forEach((el) => el.addEventListener("input", calculateEMI));
 calculateEMI();
@@ -116,12 +125,11 @@ form.addEventListener("submit", async (e) => {
   if (!allValid || !consent) return;
 
   const data = {
-    name: form.name.value.trim(),
-    phone: form.phone.value.trim(),
-    email: form.email.value.trim(),
-    dob : form.dob.value,
-    salary: Number(form.salary.value),
-    company: form.company.value.trim(),
+    name: form.elements.name.value.trim(),
+    phone: form.elements.phone.value.trim(),
+    email: form.elements.email.value.trim(),
+    salary: Number(form.elements.salary.value),
+    company: form.elements.company.value.trim(),
   };
 
   submitBtn.disabled = true;
@@ -150,3 +158,21 @@ form.addEventListener("submit", async (e) => {
 
 // ===== Footer year =====
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ===== Fade-in on scroll =====
+const revealTargets = document.querySelectorAll(
+  ".section-head, .service-card, .why-item, .step, .partner, .emi-wrap > *, .enquiry-wrap > *, .faq-item, .cta-banner"
+);
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealTargets.forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.transitionDelay = (i % 4) * 70 + "ms";
+  revealObserver.observe(el);
+});
