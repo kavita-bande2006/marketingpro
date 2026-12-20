@@ -130,6 +130,7 @@ form.addEventListener("submit", async (e) => {
     email: form.elements.email.value.trim(),
     salary: Number(form.elements.salary.value),
     company: form.elements.company.value.trim(),
+    dob: document.getElementById("dob").value
   };
 
   submitBtn.disabled = true;

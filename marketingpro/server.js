@@ -24,7 +24,10 @@ const Enquiry = mongoose.model(
     email: String,
     salary: Number,
     company: String,
-    dob: String,
+     dob: {
+        type: Date,
+        required: true
+    },
     status: { type: String, default: "New" },
     createdAt: { type: Date, default: Date.now },
   })
@@ -50,7 +53,7 @@ app.post("/api/enquiries", async (req, res) => {
       email: String(email).trim().slice(0, 120),
       salary: Number(salary),
       company: String(company).trim().slice(0, 120),
-      dob: String(dob || "").slice(0, 20),
+      dob: new Date(dob),
     });
     res.status(201).json({ message: "Enquiry saved", id: saved._id });
   } catch (err) {
